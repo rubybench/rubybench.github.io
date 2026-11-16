@@ -1,4 +1,53 @@
 ---
+- week_beginning: '2026-11-16'
+  guid: rubybench-week-2026-11-16
+  link: https://rubybench.github.io/
+  zjit:
+    current_speedup: 11.24
+    previous_speedup: 11.45
+    change_pct: -1.9
+    improvements:
+    - name: 30k_ifelse
+      current: 8.13
+      previous: 2.43
+      change: 235.0
+    - name: binarytrees
+      current: 3.84
+      previous: 3.46
+      change: 11.0
+    - name: rubocop
+      current: 1.53
+      previous: 1.4
+      change: 9.1
+    - name: liquid-il
+      current: 2.49
+      previous: 2.28
+      change: 9.0
+    - name: chunky-png
+      current: 2.46
+      previous: 2.28
+      change: 7.9
+    regressions:
+    - name: send_rubyfunc_block
+      current: 17.88
+      previous: 44.0
+      change: 59.4
+    - name: fluentd
+      current: 1.13
+      previous: 1.34
+      change: 15.6
+    - name: gcbench
+      current: 0.65
+      previous: 0.76
+      change: 15.1
+    - name: ruby-xor
+      current: 5.51
+      previous: 6.13
+      change: 10.1
+    - name: setivar_object
+      current: 11.57
+      previous: 12.58
+      change: 8.0
 - week_beginning: '2026-11-09'
   guid: rubybench-week-2026-11-09
   link: https://rubybench.github.io/
@@ -930,52 +979,3 @@
       current: 1.05
       previous: 1.14
       change: 8.1
-- week_beginning: '2026-06-29'
-  guid: rubybench-week-2026-06-29
-  link: https://rubybench.github.io/
-  zjit:
-    current_speedup: 4.69
-    previous_speedup: 4.61
-    change_pct: 1.8
-    improvements:
-    - name: 30k_ifelse
-      current: 3.32
-      previous: 2.73
-      change: 21.4
-    - name: graphql-native
-      current: 1.09
-      previous: 0.99
-      change: 9.9
-    - name: setivar
-      current: 50.56
-      previous: 47.31
-      change: 6.9
-    - name: respond_to
-      current: 14.68
-      previous: 13.79
-      change: 6.4
-    - name: setivar_young
-      current: 2.94
-      previous: 2.76
-      change: 6.3
-    regressions:
-    - name: optcarrot
-      current: 1.03
-      previous: 1.74
-      change: 40.8
-    - name: object-new-initialize
-      current: 4.29
-      previous: 4.86
-      change: 11.8
-    - name: rubyboy
-      current: 0.83
-      previous: 0.89
-      change: 6.9
-    - name: activerecord
-      current: 1.71
-      previous: 1.83
-      change: 6.6
-    - name: str_concat
-      current: 1.93
-      previous: 2.06
-      change: 6.1
