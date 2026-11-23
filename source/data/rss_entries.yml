@@ -1,4 +1,53 @@
 ---
+- week_beginning: '2026-11-23'
+  guid: rubybench-week-2026-11-23
+  link: https://rubybench.github.io/
+  zjit:
+    current_speedup: 10.44
+    previous_speedup: 11.24
+    change_pct: -7.1
+    improvements:
+    - name: nqueens
+      current: 5.58
+      previous: 4.47
+      change: 24.8
+    - name: protoboeuf-encode
+      current: 4.66
+      previous: 3.82
+      change: 21.8
+    - name: lee
+      current: 3.92
+      previous: 3.35
+      change: 17.0
+    - name: addressable-merge
+      current: 2.34
+      previous: 2.04
+      change: 14.8
+    - name: getivar
+      current: 15.02
+      previous: 13.31
+      change: 12.8
+    regressions:
+    - name: 30k_variables
+      current: 59.3
+      previous: 133.54
+      change: 55.6
+    - name: throw
+      current: 0.66
+      previous: 0.81
+      change: 18.5
+    - name: gcbench
+      current: 0.55
+      previous: 0.65
+      change: 14.6
+    - name: structaset
+      current: 37.93
+      previous: 42.9
+      change: 11.6
+    - name: setivar_young
+      current: 12.03
+      previous: 13.23
+      change: 9.1
 - week_beginning: '2026-11-16'
   guid: rubybench-week-2026-11-16
   link: https://rubybench.github.io/
@@ -930,52 +979,3 @@
       current: 1.1
       previous: 1.16
       change: 5.1
-- week_beginning: '2026-07-06'
-  guid: rubybench-week-2026-07-06
-  link: https://rubybench.github.io/
-  zjit:
-    current_speedup: 4.63
-    previous_speedup: 4.67
-    change_pct: -0.9
-    improvements:
-    - name: 30k_methods
-      current: 25.14
-      previous: 6.98
-      change: 260.1
-    - name: optcarrot
-      current: 1.69
-      previous: 1.04
-      change: 62.7
-    - name: 30k_ifelse
-      current: 4.5
-      previous: 3.31
-      change: 36.0
-    - name: str_concat
-      current: 2.25
-      previous: 1.98
-      change: 14.0
-    - name: keyword_args
-      current: 8.68
-      previous: 7.8
-      change: 11.4
-    regressions:
-    - name: setivar
-      current: 29.14
-      previous: 51.88
-      change: 43.8
-    - name: setivar_object
-      current: 2.34
-      previous: 3.0
-      change: 21.8
-    - name: setivar_young
-      current: 2.5
-      previous: 2.95
-      change: 15.0
-    - name: getivar-module
-      current: 9.51
-      previous: 10.75
-      change: 11.6
-    - name: graphql-native
-      current: 1.05
-      previous: 1.14
-      change: 8.1
