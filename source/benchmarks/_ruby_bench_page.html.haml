@@ -14,7 +14,7 @@
 
     = github_link 'ruby/ruby-bench'
 
-    #graph_metadata{ 'data-type': 'line', 'data-sources': sources.to_json }
+    #graph_metadata{ 'data-type': 'line', 'data-sources': sources.to_json, 'data-default-series': (defined?(default_series) ? default_series : nil).to_json }
 
     %div
       .category_switcher
@@ -60,9 +60,12 @@
       return source.label ? jit.name + ' + ' + source.label : jit.name;
     }
 
+    var defaultSeries = $('#graph_metadata').data('default-series');
+
     sources.forEach(function(source, sourceIndex) {
       jits.forEach(function(jit, jitIndex) {
-        var input = $('<input>', { type: 'checkbox', 'class': 'form-check-input', name: 'series', value: sourceIndex * jits.length + jitIndex, checked: true });
+        var checked = !defaultSeries || defaultSeries.indexOf(jit.name) !== -1;
+        var input = $('<input>', { type: 'checkbox', 'class': 'form-check-input', name: 'series', value: sourceIndex * jits.length + jitIndex, checked: checked });
         $('<label>', { 'class': 'form-check form-check-inline' }).append(input, ' ' + seriesName(source, jit)).appendTo('#series_toggles');
       });
     });
