@@ -1,0 +1,261 @@
+:ruby
+  benchmarks = ruby_bench_benchmarks
+  category_benchmarks = %w[headline other micro].to_h do |category|
+    names = benchmarks.filter_map do |name, benchmark|
+      if benchmark.fetch('category', 'other') == category
+        name
+      end
+    end
+    [category, names]
+  end
+.benchmark_page
+  .text-center
+    %h1= title
+
+    = github_link 'ruby/ruby-bench'
+
+    #graph_metadata{ 'data-type': 'line', 'data-sources': sources.to_json }
+
+    %div
+      .category_switcher
+        - category_benchmarks.each_key do |category|
+          %button.category_switch{ type: 'button', 'data-category': category }= category.capitalize
+
+    %ul.nav.nav-pills.benchmark_navbar
+      - category_benchmarks.each do |category, names|
+        - names.each do |benchmark|
+          %li.nav-item{ 'data-category': category }
+            %a.nav-link.activate-chart{ href: '#', 'data-id': benchmark }= benchmark
+
+  - graph_data = { 'data-ruby-versions': [], 'data-series-values': [] }
+  - category_benchmarks.each_value do |names|
+    - names.each do |benchmark|
+      .benchmark_graph.highcharts-light{ graph_data, id: benchmark, 'data-name': benchmark }
+
+.benchmark_page
+  .text-center
+    %div
+      %label.form-check.form-check-inline.metric_type
+        %input.form-check-input{ type: 'radio', name: 'metric_type', value: 'Speedup', checked: true }
+        Speedup
+      %label.form-check.form-check-inline.metric_type
+        %input.form-check-input{ type: 'radio', name: 'metric_type', value: 'Time' }
+        Time
+      %label.form-check.form-check-inline.metric_type
+        %input.form-check-input{ type: 'radio', name: 'metric_type', value: 'Memory' }
+        Memory
+    #series_toggles{ style: 'margin-top: 10px;' }
+
+:javascript
+  $(function() {
+    var rubies = {};
+    var sources = $('#graph_metadata').data('sources');
+    var jits = [
+      { name: 'No JIT', color: '#3285e1' },
+      { name: 'YJIT', color: '#489d32' },
+      { name: 'ZJIT', color: '#e2c13e' }
+    ];
+
+    function seriesName(source, jit) {
+      return source.label ? jit.name + ' + ' + source.label : jit.name;
+    }
+
+    sources.forEach(function(source, sourceIndex) {
+      jits.forEach(function(jit, jitIndex) {
+        var input = $('<input>', { type: 'checkbox', 'class': 'form-check-input', name: 'series', value: sourceIndex * jits.length + jitIndex, checked: true });
+        $('<label>', { 'class': 'form-check form-check-inline' }).append(input, ' ' + seriesName(source, jit)).appendTo('#series_toggles');
+      });
+    });
+
+    function plotChart(graphElement, metricType) {
+      var graphType = $('#graph_metadata').data('type');
+      var name = graphElement.data('name');
+      var unit = 'ms';
+      if (metricType == 'Speedup') {
+        unit = 'times';
+      } else if (metricType == 'Memory') {
+        unit = 'MiB';
+      }
+
+      var seriesValues = graphElement.data('series-values');
+      var series = [];
+      sources.forEach(function(source, sourceIndex) {
+        jits.forEach(function(jit, jitIndex) {
+          var index = sourceIndex * jits.length + jitIndex;
+          if (!$('input[name="series"][value="' + index + '"]').is(':checked')) {
+            return;
+          }
+          series.push({
+            name: seriesName(source, jit),
+            data: seriesValues[index],
+            color: jit.color,
+            dashStyle: source.dash_style || 'Solid'
+          });
+        });
+      });
+
+      var config = RubyBench.createBaseChartConfig(graphElement, {
+        graphType: graphType,
+        title: name,
+        yAxisTitle: unit,
+        categories: graphElement.data('ruby-versions'),
+        xAxisLabels: {
+          formatter: function() {
+            var url = RubyBench.commitRangeUrl(rubies, this.axis.categories, this.pos);
+            if (url) {
+              return '<a href="' + url + '">' + RubyBench.formatDate(this.value) + '</a>';
+            } else {
+              return RubyBench.formatDate(this.value);
+            }
+          }
+        },
+        onPointClick: function() {
+          var url = RubyBench.commitRangeUrl(rubies, this.series.xAxis.categories, this.x);
+          if (url) {
+            window.open(url, '_blank');
+          }
+        },
+        tooltip: {
+          formatter: function() {
+            var date = Number(this.category);
+            var sha = rubies[date];
+            var prefix = '<span style="font-size: 10px">' + RubyBench.formatDate(date);
+            if (sha) {
+              prefix += ' revision ' + sha.substring(0, 10);
+            }
+            prefix += '</span><br/>' +
+              '<span style="color:' + this.color + '">●</span> ' + this.series.name + ': ';
+            if (metricType == 'Speedup') {
+              return prefix + '<b>' + this.y.toFixed(2) + 'x ' + (this.y >= 1 ? 'faster' : 'slower') + '</b>';
+            } else if (metricType == 'Memory') {
+              return prefix + '<b>' + this.y.toFixed(1) + ' MiB</b>';
+            } else {
+              return prefix + '<b>' + this.y + 's</b>';
+            }
+          }
+        },
+        series: series
+      });
+
+      try {
+        RubyBench.plotChart(graphElement, config);
+      } catch(e) {
+        console.error('Error in plotChart:', e);
+        console.error('Stack trace:', e.stack);
+        RubyBench.showError(graphElement, 'Chart rendering error: ' + e.message);
+      }
+    };
+
+    // Show only the benchmark tabs of the given category
+    function showCategory(category) {
+      $('.category_switch').removeClass('active');
+      $('.category_switch[data-category="' + category + '"]').addClass('active');
+      $('.benchmark_navbar .nav-item[data-category]').hide();
+      $('.benchmark_navbar .nav-item[data-category="' + category + '"]').show();
+    }
+
+    function activateChart(graphElement) {
+      var benchmark = graphElement.attr('id');
+
+      // Keep the category switcher in sync with the benchmark being shown
+      var category = $('.activate-chart[data-id="' + benchmark + '"]').closest('.nav-item').data('category');
+      if (category) {
+        showCategory(category);
+      }
+
+      // Memory results (RSS in MiB) are stored in the same format as times
+      var metricType = RubyBench.getSelectedMetricType();
+      var suite = metricType == 'Memory' ? 'ruby-bench-rss' : 'ruby-bench';
+      graphElement.data('series-values', []);
+      var requests = sources.map(function(source) {
+        var url = 'https://raw.githubusercontent.com/rubybench/rubybench-data/main/' + source.prefix + suite + '/' + benchmark + '.yml';
+        return $.get(url).then(function(data) { return data; });
+      });
+      $.when.apply($, requests)
+        .done(function () {
+          RubyBench.showOnlyGraph(graphElement);
+
+          try {
+            var sourceResults = Array.prototype.map.call(arguments, function(data) { return jsyaml.load(data) || {}; });
+
+            var ruby_versions = Object.keys(sourceResults[0])
+              .filter(function(date) { return sourceResults.every(function(results) { return date in results; }); })
+              .sort(function(a, b) { return Number(a) - Number(b); });
+
+            var seriesValues = [];
+            sourceResults.forEach(function(results) {
+              jits.forEach(function(jit, jitIndex) {
+                seriesValues.push(ruby_versions.map(function(date) {
+                  var value = results[date] && results[date][jitIndex];
+                  if (metricType != 'Speedup') {
+                    return value || null;
+                  }
+                  var baseline = sourceResults[0][date] && sourceResults[0][date][0];
+                  return value && baseline ? baseline / value : null;
+                }));
+              });
+            });
+
+            graphElement.data('name', benchmark);
+            graphElement.data('ruby-versions', ruby_versions);
+            graphElement.data('series-values', seriesValues);
+
+            plotChart(graphElement, metricType);
+          } catch(e) {
+            console.error('Error processing benchmark data:', e);
+            RubyBench.showError(graphElement, 'Error loading benchmark data: ' + e.message);
+          }
+        })
+        .fail(function(xhr) {
+          console.error('Failed to load benchmark data:', xhr.status);
+          RubyBench.showError(graphElement, 'Failed to load benchmark data (HTTP ' + xhr.status + ')');
+        });
+    };
+
+    // Switch category and jump to its first benchmark
+    showCategory('headline');
+    $('.category_switch').on('click', function() {
+      var category = $(this).data('category');
+      showCategory(category);
+      var active = $('.benchmark_navbar .nav-link.active');
+      if (active.closest('.nav-item').data('category') !== category) {
+        $('.benchmark_navbar .nav-item[data-category="' + category + '"] .nav-link').first().trigger('click');
+      }
+    });
+
+    // Setup navigation
+    var navigation = RubyBench.setupBenchmarkNavigation({
+      activateChart: activateChart,
+      defaultBenchmark: $('.benchmark_graph##{category_benchmarks.values.flatten.first}'),
+      enableKeyboardNavigation: true
+    });
+
+    $('#series_toggles').on('change', 'input[name="series"]', function() {
+      var graphElement = $('#' + RubyBench.getActiveBenchmarkId());
+      if ((graphElement.data('series-values') || []).length > 0) {
+        plotChart(graphElement, RubyBench.getSelectedMetricType());
+      }
+    });
+
+    // Setup metric type handlers
+    RubyBench.setupMetricTypeHandlers(function(event) {
+      var id = RubyBench.getActiveBenchmarkId();
+      var graphElement = $("#" + id);
+      activateChart(graphElement);
+      // Keep ?memory in sync so the URL links back to the memory graph
+      var query = RubyBench.getSelectedMetricType() == 'Memory' ? '?memory' : window.location.pathname;
+      history.replaceState(null, '', query + window.location.hash);
+      window.location.hash = id;
+    });
+
+    // Start on the memory graph with ?memory, e.g. from the dashboard's Memory chart
+    if (new URLSearchParams(window.location.search).has('memory')) {
+      $('input[name="metric_type"][value="Memory"]').prop('checked', true);
+    }
+
+    // Load rubies first
+    $.get('https://raw.githubusercontent.com/rubybench/rubybench-data/main/rubies.yml').done(function (data) {
+      rubies = jsyaml.load(data);
+      navigation.handleHashNavigation();
+    });
+  });
