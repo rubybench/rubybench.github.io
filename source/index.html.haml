@@ -41,6 +41,29 @@
         - all_ractor_benchmarks.each do |benchmark, meta|
           = link_to benchmark, "/benchmarks/ractor.html##{benchmark.gsub('/', '_')}"
 
+%h2.text-center ruby-bench (ModGC+MMTk)
+%h4.text-center Benchmarks run with the MMTk modular GC
+
+%table.large-margin.benchmarks-table.table.table-striped
+  %thead
+    %tr
+      %th Category
+      %th Benchmarks
+  %tbody
+    :ruby
+      benchmarks = ruby_bench_benchmarks
+      mmtk_category_benchmarks = {
+        'Headline Benchmarks' => benchmarks.filter_map { |name, benchmark| name if benchmark.fetch('category', 'other') == 'headline' },
+        'Other Benchmarks' => benchmarks.filter_map { |name, benchmark| name if benchmark.fetch('category', 'other') == 'other' },
+        'MicroBenchmarks' => benchmarks.filter_map { |name, benchmark| name if benchmark.fetch('category', 'other') == 'micro' },
+      }
+    - mmtk_category_benchmarks.each do |category, benchmarks|
+      %tr
+        %td= category
+        %td.margined-links
+          - benchmarks.each do |benchmark|
+            = link_to benchmark, "/benchmarks/mmtk.html##{benchmark}"
+
 %h2.text-center ruby/ruby
 %h4.text-center Ruby core benchmarks
 
