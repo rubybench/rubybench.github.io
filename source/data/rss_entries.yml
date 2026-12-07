@@ -1,4 +1,53 @@
 ---
+- week_beginning: '2026-12-07'
+  guid: rubybench-week-2026-12-07
+  link: https://rubybench.github.io/
+  zjit:
+    current_speedup: 11.07
+    previous_speedup: 10.57
+    change_pct: 4.7
+    improvements:
+    - name: fannkuchredux
+      current: 6.73
+      previous: 1.0
+      change: 575.4
+    - name: setivar_young
+      current: 13.15
+      previous: 10.91
+      change: 20.5
+    - name: structaref
+      current: 23.56
+      previous: 19.79
+      change: 19.1
+    - name: mail
+      current: 1.63
+      previous: 1.4
+      change: 16.4
+    - name: structaset
+      current: 51.89
+      previous: 44.62
+      change: 16.3
+    regressions:
+    - name: fluentd
+      current: 1.21
+      previous: 1.36
+      change: 11.2
+    - name: 30k_methods
+      current: 26.12
+      previous: 28.75
+      change: 9.2
+    - name: throw
+      current: 0.62
+      previous: 0.68
+      change: 9.0
+    - name: activerecord
+      current: 2.38
+      previous: 2.58
+      change: 7.8
+    - name: getivar
+      current: 13.93
+      previous: 15.08
+      change: 7.6
 - week_beginning: '2026-11-30'
   guid: rubybench-week-2026-11-30
   link: https://rubybench.github.io/
@@ -930,52 +979,3 @@
       current: 3.54
       previous: 3.75
       change: 5.7
-- week_beginning: '2026-07-20'
-  guid: rubybench-week-2026-07-20
-  link: https://rubybench.github.io/
-  zjit:
-    current_speedup: 7.93
-    previous_speedup: 7.37
-    change_pct: 7.6
-    improvements:
-    - name: gcbench
-      current: 6.29
-      previous: 2.79
-      change: 125.7
-    - name: rubyboy
-      current: 1.92
-      previous: 0.93
-      change: 106.5
-    - name: setivar
-      current: 53.75
-      previous: 36.35
-      change: 47.9
-    - name: keyword_args
-      current: 17.91
-      previous: 13.63
-      change: 31.4
-    - name: protoboeuf-encode
-      current: 3.65
-      previous: 2.82
-      change: 29.4
-    regressions:
-    - name: getivar-module
-      current: 9.4
-      previous: 10.22
-      change: 8.1
-    - name: cfunc_itself
-      current: 32.5
-      previous: 35.04
-      change: 7.2
-    - name: fib
-      current: 7.9
-      previous: 8.48
-      change: 6.9
-    - name: rack
-      current: 1.27
-      previous: 1.33
-      change: 4.8
-    - name: activerecord
-      current: 1.92
-      previous: 2.02
-      change: 4.7
