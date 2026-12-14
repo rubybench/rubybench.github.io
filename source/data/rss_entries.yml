@@ -1,4 +1,53 @@
 ---
+- week_beginning: '2026-12-14'
+  guid: rubybench-week-2026-12-14
+  link: https://rubybench.github.io/
+  zjit:
+    current_speedup: 11.92
+    previous_speedup: 11.29
+    change_pct: 5.5
+    improvements:
+    - name: throw
+      current: 6.69
+      previous: 0.61
+      change: 1003.2
+    - name: splay
+      current: 1.66
+      previous: 1.13
+      change: 46.6
+    - name: liquid-render
+      current: 2.52
+      previous: 2.04
+      change: 23.8
+    - name: gcbench
+      current: 0.61
+      previous: 0.51
+      change: 21.6
+    - name: 30k_variables
+      current: 59.69
+      previous: 50.53
+      change: 18.1
+    regressions:
+    - name: fluentd
+      current: 1.16
+      previous: 1.49
+      change: 21.9
+    - name: getivar
+      current: 16.33
+      previous: 19.23
+      change: 15.1
+    - name: 30k_ifelse
+      current: 7.41
+      previous: 8.25
+      change: 10.2
+    - name: attr_accessor
+      current: 27.67
+      previous: 30.18
+      change: 8.3
+    - name: setivar_object
+      current: 12.3
+      previous: 13.15
+      change: 6.4
 - week_beginning: '2026-12-07'
   guid: rubybench-week-2026-12-07
   link: https://rubybench.github.io/
@@ -929,53 +978,4 @@
     - name: rubyboy
       current: 1.94
       previous: 2.06
-      change: 5.7
-- week_beginning: '2026-07-27'
-  guid: rubybench-week-2026-07-27
-  link: https://rubybench.github.io/
-  zjit:
-    current_speedup: 7.86
-    previous_speedup: 7.99
-    change_pct: -1.7
-    improvements:
-    - name: lee
-      current: 2.81
-      previous: 1.69
-      change: 66.2
-    - name: getivar
-      current: 14.84
-      previous: 13.07
-      change: 13.5
-    - name: respond_to
-      current: 38.35
-      previous: 36.03
-      change: 6.4
-    - name: fluentd
-      current: 1.17
-      previous: 1.1
-      change: 6.2
-    - name: setivar_object
-      current: 2.92
-      previous: 2.75
-      change: 6.1
-    regressions:
-    - name: structaset
-      current: 34.05
-      previous: 38.15
-      change: 10.7
-    - name: structaref
-      current: 17.63
-      previous: 19.54
-      change: 9.8
-    - name: cfunc_itself
-      current: 33.63
-      previous: 37.27
-      change: 9.8
-    - name: chunky-png
-      current: 1.74
-      previous: 1.85
-      change: 5.9
-    - name: protoboeuf-encode
-      current: 3.54
-      previous: 3.75
       change: 5.7
