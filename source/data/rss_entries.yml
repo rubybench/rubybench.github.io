@@ -1,4 +1,53 @@
 ---
+- week_beginning: '2026-12-21'
+  guid: rubybench-week-2026-12-21
+  link: https://rubybench.github.io/
+  zjit:
+    current_speedup: 13.01
+    previous_speedup: 11.8
+    change_pct: 10.2
+    improvements:
+    - name: throw
+      current: 113.0
+      previous: 6.69
+      change: 1588.0
+    - name: deep_freeze
+      current: 3.18
+      previous: 2.63
+      change: 20.9
+    - name: liquid-render
+      current: 2.98
+      previous: 2.52
+      change: 18.3
+    - name: send_cfunc_block
+      current: 3.27
+      previous: 2.85
+      change: 14.8
+    - name: protoboeuf
+      current: 5.53
+      previous: 4.87
+      change: 13.7
+    regressions:
+    - name: splay
+      current: 1.28
+      previous: 1.66
+      change: 22.6
+    - name: liquid-il
+      current: 2.45
+      previous: 2.85
+      change: 14.1
+    - name: 30k_methods
+      current: 21.83
+      previous: 25.4
+      change: 14.1
+    - name: keyword_args
+      current: 89.04
+      previous: 102.74
+      change: 13.3
+    - name: respond_to
+      current: 37.14
+      previous: 40.68
+      change: 8.7
 - week_beginning: '2026-12-14'
   guid: rubybench-week-2026-12-14
   link: https://rubybench.github.io/
@@ -930,52 +979,3 @@
       current: 33.74
       previous: 36.1
       change: 6.5
-- week_beginning: '2026-08-03'
-  guid: rubybench-week-2026-08-03
-  link: https://rubybench.github.io/
-  zjit:
-    current_speedup: 7.83
-    previous_speedup: 7.92
-    change_pct: -1.1
-    improvements:
-    - name: setivar
-      current: 53.65
-      previous: 49.13
-      change: 9.2
-    - name: addressable-join
-      current: 1.63
-      previous: 1.51
-      change: 7.8
-    - name: throw
-      current: 0.8
-      previous: 0.76
-      change: 5.7
-    - name: ruby-xor
-      current: 5.68
-      previous: 5.39
-      change: 5.5
-    - name: erubi
-      current: 1.27
-      previous: 1.21
-      change: 5.2
-    regressions:
-    - name: structaref
-      current: 16.94
-      previous: 19.22
-      change: 11.8
-    - name: setivar_object
-      current: 2.75
-      previous: 3.1
-      change: 11.4
-    - name: getivar
-      current: 13.96
-      previous: 15.33
-      change: 8.9
-    - name: send_cfunc_block
-      current: 2.78
-      previous: 3.05
-      change: 8.8
-    - name: rubyboy
-      current: 1.94
-      previous: 2.06
-      change: 5.7
